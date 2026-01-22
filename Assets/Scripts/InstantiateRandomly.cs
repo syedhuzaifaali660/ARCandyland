@@ -1,0 +1,45 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+public class InstantiateRandomly : MonoBehaviour
+{
+    public GameObject prefab;
+    Vector3 position;
+    public Transform targetLookAt;
+    List<GameObject> numberOfInstances = new List<GameObject>();
+    // Start is called before the first frame update
+    private float range = 0.5f;
+    private float y = 0.5f;
+    private float y2 = 0.5f;
+
+    private void Start()
+    {
+        //Invoke("RandomGenerator", 5.0f);
+        InvokeRepeating("RandomGenerator",2f,2f);
+
+        
+    }
+    //https://developer.vuforia.com/forum/unity/instantiating-gameobjects-image-target-runtime
+    //https://library.vuforia.com/articles/Solution/Working-with-Vuforia-and-Unity.html
+    private void RandomGenerator()
+    {
+        //Random.Range(-range, range)
+        position = new Vector3(Random.Range(-range, range), Random.Range(-y, y2), Random.Range(-range, range));
+        var RandomGenGo = Instantiate(prefab);
+        RandomGenGo.transform.parent = gameObject.transform;
+        RandomGenGo.transform.localRotation = Quaternion.identity;
+        RandomGenGo.transform.localPosition = position;
+        RandomGenGo.transform.localScale = prefab.transform.localScale / 6;
+        //RandomGenGo.transform.SetParent(gameObject.transform,true);
+        RandomGenGo.transform.LookAt(2 * RandomGenGo.transform.position - targetLookAt.transform.position);
+
+        //numberOfInstances.Add(RandomGenGo);
+        //Debug.Log(numberOfInstances.Count);
+    }
+
+    public void RemoveFromList(GameObject go)
+    {
+        numberOfInstances.Remove(go);
+    }
+
+}
